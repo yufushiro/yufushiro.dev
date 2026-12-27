@@ -34,6 +34,11 @@ trustProxy の設定に何を書けばよいかは `.config/example.yml` の[コ
 まずは、Web サーバーを起動してそこに直接ブラウザでアクセスするようなシンプルなパターンから考えてみましょう。ここではまだ `X-Forwarded-For` フィールドは登場しません。
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 140
+---
 flowchart TD
 accTitle: Webサーバーに直接アクセスする構成の図
 accDescr {
@@ -62,6 +67,11 @@ UA -->|HTTPリクエスト<br/>REMOTE_ADDR: a.a.a.a| AP
 例えば nginx をリバースプロキシとして使用している場合や、Cloudflare のような CDN サービスを利用している場合が当てはまります。
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 140
+---
 flowchart TD
 accTitle: リバースプロキシを経由する構成の図
 accDescr {
@@ -89,6 +99,11 @@ CDN -->|HTTPリクエスト<br/>REMOTE_ADDR: b.b.b.b<br/>X-Forwarded-For: a.a.a.
 より複雑な構成を考えてみましょう。ネットワークの構成によっては複数段のリバースプロキシが存在する場合もあります。このような場合は、`X-Forwarded-For` フィールドの値の末尾にカンマ区切りで IP アドレスが追加されていきます。
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 140
+---
 flowchart TD
 accTitle: 多段のリバースプロキシを経由する構成の図
 accDescr {
@@ -124,6 +139,11 @@ linkStyle 2 white-space:nowrap
 例えば以下のような状況を考えてみましょう。悪意のあるユーザーが、リクエストヘッダーに自ら `X-Forwarded-For: z.z.z.z` を設定することでアクセス元を偽装しようとしています。
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 140
+---
 flowchart TD
 accTitle: 悪意のあるユーザーが X-Forwarded-For を偽装する構成の図
 accDescr {
@@ -135,8 +155,8 @@ accDescr {
 UA[悪意のあるユーザー<br/>IPアドレス: a.a.a.a]
 CDN[Cloudflare<br/>IPアドレス: b.b.b.b]
 AP[Webアプリサーバー]
-UA -->|HTTPリクエスト<br/>REMOTE_ADDR: a.a.a.a<br/>X-Forwarded-For: **z.z.z.z**| CDN
-CDN -->|HTTPリクエスト<br/>REMOTE_ADDR: b.b.b.b<br/>X-Forwarded-For: **z.z.z.z**, a.a.a.a| AP
+UA -->|"`HTTPリクエスト<br/>REMOTE_ADDR: a.a.a.a<br/>X-Forwarded-For: **z.z.z.z**`"| CDN
+CDN -->|"`HTTPリクエスト<br/>REMOTE_ADDR: b.b.b.b<br/>X-Forwarded-For: **z.z.z.z**, a.a.a.a`"| AP
 linkStyle 1 white-space:nowrap
 ```
 
